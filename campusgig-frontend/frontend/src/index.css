@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  /* --- Core surfaces --- */
+  --color-paper: #15130F;      /* page background — near-black charcoal */
+  --color-surface: #1E1B17;    /* card/panel background — slightly lifted */
+  --color-border-soft: #3A3226; /* aged bronze border/divider */
+
+  /* --- Text --- */
+  --color-ink: #EFE6D3;        /* warm parchment — primary text/headings */
+  --color-ink-soft: #A99B80;   /* muted parchment/bronze — secondary text */
+
+  /* --- Accents --- */
+  --color-campus-blue: #C9A227;       /* dull gold — brand accent, tags */
+  --color-action-blue: #4A90C2;       /* sapphire — primary actions/links */
+  --color-action-blue-hover: #3A7AA8; /* darker sapphire on hover */
+
+  /* --- Status (desaturated to fit the palette, still functional) --- */
+  --color-status-open: #4A90C2;
+  --color-status-progress: #B8863B;
+  --color-status-completed: #5C7A52;
+  --color-status-rejected: #A34C4C;
+  --color-status-pending: #B8863B;
+  --color-status-accepted: #5C7A52;
+
+  /* --- Remap the default Tailwind slate scale so every slate-* utility
+     already in the components (hover states, pills, placeholders) lands
+     in-theme automatically without touching component code --- */
+  --color-slate-50: #221D16;
+  --color-slate-100: #2A241C;
+  --color-slate-200: #332B21;
+  --color-slate-300: #55483A;
+  --color-slate-400: #8A7A62;
+
+  /* --- Typography --- */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Manrope', sans-serif;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, .font-display {
+  font-family: var(--font-display);
+}
+
+/* Visible keyboard focus for accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-action-blue);
+  outline-offset: 2px;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
